@@ -17,6 +17,8 @@ def gui_xe(bien_so, loai, gio_vao):
         return False
     if _tim_xe(bien_so) is not None:
         return False
+    bai_xe.append({"bien_so": bien_so, "loai": loai, "gio_vao": gio_vao})
+    return True
 
 
 def xem_bai_xe():
