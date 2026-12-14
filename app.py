@@ -26,8 +26,20 @@ def xem_bai_xe():
         print(f"Biển số: {xe['bien_so']} | Loại xe: {xe['loai']} | Giờ vào: {xe['gio_vao']}")
     return SUC_CHUA - len(bai_xe)    
 
+def _tinh_phi(loai, gio_vao, gio_ra):
+    so_gio = gio_ra - gio_vao
+    phi = GIA_CO_BAN[loai]
+    if so_gio > 2:
+        phi += (so_gio - 2) * PHI_MOI_GIO
+    return phi
+
 def lay_xe(bien_so, gio_ra):
-    pass
+    xe = _tim_xe(bien_so)
+    if xe is None or gio_ra < xe["gio_vao"]:
+        return -1
+    phi = _tinh_phi(xe["loai"], xe["gio_vao"], gio_ra)
+    bai_xe.remove(xe)
+    return phi
 
 
 if __name__ == "__main__":
