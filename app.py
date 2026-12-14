@@ -4,9 +4,19 @@ GIA_CO_BAN = {"xe_may": 3000, "o_to": 20000}
 bai_xe = []
 # mỗi xe: {"bien_so": ..., "loai": ..., "gio_vao": ...}
 
+def _tim_xe(bien_so):
+    for xe in bai_xe:
+        if xe["bien_so"] == bien_so:
+            return xe
+    return None
 
 def gui_xe(bien_so, loai, gio_vao):
-    pass
+    if len(bai_xe) >= SUC_CHUA:
+        return False
+    if loai not in GIA_CO_BAN:
+        return False
+    if _tim_xe(bien_so) is not None:
+        return False
 
 
 def xem_bai_xe():
