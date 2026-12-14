@@ -37,7 +37,9 @@ def lay_xe(bien_so, gio_ra):
     xe = _tim_xe(bien_so)
     if xe is None or gio_ra < xe["gio_vao"]:
         return -1
-    return _tinh_phi(xe["loai"], xe["gio_vao"], gio_ra)
+    phi = _tinh_phi(xe["loai"], xe["gio_vao"], gio_ra)
+    bai_xe.remove(xe)
+    return phi
 
 
 if __name__ == "__main__":
